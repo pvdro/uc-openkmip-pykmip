@@ -35,19 +35,17 @@ class SetAttributeRequestPayload(base.RequestPayload):
 
     def __init__(self,
                  unique_identifier=None,
-                 attribute=None,
                  new_attribute=None):
         """
         Construct a SetAttribute request payload.
 
         Args:
             unique_identifier (string): The unique ID of the object on which
-                attribute deletion should be performed. Optional, defaults to
+                the attribute should be set. Optional, defaults to
                 None.
-            new_attribute (struct): A Primitive object (e.g., Enumeration,
-                TextString, etc) representing the value of the attribute to
-                set on the specified object. Optional, defaults to None.
-                Required for read/write.
+            new_attribute (struct): A NewAttribute object containing the new
+                attribute value to set on the specified object. Optional,
+                defaults to None. Required for read/write.
         """
         super(SetAttributeRequestPayload, self).__init__()
 
